@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GF Routes Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Our air forwarder network</h1>
+    <p>Air RFQ 2027 lanes with expected volumes.</p>
+    <div id="figs">Loading…</div>
+
+    <div class="ctrl">
+      <button class="chip active" data-region="">All regions</button>
+      <button class="chip" data-region="APAC">APAC</button>
+      <button class="chip" data-region="EMEA">EMEA</button>
+      <button class="chip" data-region="North America">North America</button>
+      <button class="chip" data-region="LATAM">LATAM</button>
+
+      <select id="gf">
+        <option value="">All forwarders</option>
+      </select>
+    </div>
+
+      <div class="stage">
+      <div id="map"><svg id="svg"></svg></div>
+      <aside id="card"></aside>
+    </div>
+  </header>
+
+ <section class="sec">
+    <h2>Service quality by forwarder</h2>
+    <p class="note">Average score from 1 (worst) to 5 (best). Sample answers until the real survey results arrive. Click a forwarder to see its network.</p>
+    <div style="overflow-x:auto"><table id="heat"></table></div>
+  </section>
+
+  <main>
+    <h2>All lanes</h2>
+        <input id="q" type="search" placeholder="Search city, airport, lane, commodity…">
+    <table id="tbl"></table>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
