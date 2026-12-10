@@ -3,44 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GF Routes Explorer</title>
+  <title>Scorecard GF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
-    <h1>Our air forwarder network</h1>
-    <p>Air RFQ 2027 lanes with expected volumes.</p>
-    <div id="figs">Loading…</div>
-
-    <div class="ctrl">
-      <button class="chip active" data-region="">All regions</button>
-      <button class="chip" data-region="APAC">APAC</button>
-      <button class="chip" data-region="EMEA">EMEA</button>
-      <button class="chip" data-region="North America">North America</button>
-      <button class="chip" data-region="LATAM">LATAM</button>
-
-      <select id="gf">
-        <option value="">All forwarders</option>
-      </select>
+  <!-- Barra in alto -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">↗</span>
+      <span class="brandname">EssilorLuxottica</span>
     </div>
-
-      <div class="stage">
-      <div id="map"><svg id="svg"></svg></div>
-      <aside id="card"></aside>
-    </div>
+    <span class="app"><b>Scorecard GF</b> · Air RFQ 2027</span>
   </header>
 
- <section class="sec">
-    <h2>Service quality by forwarder</h2>
-    <p class="note">Average score from 1 (worst) to 5 (best). Sample answers until the real survey results arrive. Click a forwarder to see its network.</p>
-    <div style="overflow-x:auto"><table id="heat"></table></div>
-  </section>
+  <div class="shell">
+    <!-- Menu laterale -->
+    <nav class="side">
+      <a href="#mapsec" class="active">◎ Global Lane Map</a>
+      <a href="#scoresec">▦ Service Scorecard</a>
+      <a href="#lanesec">☰ All Lanes</a>
+    </nav>
 
-  <main>
-    <h2>All lanes</h2>
-        <input id="q" type="search" placeholder="Search city, airport, lane, commodity…">
-    <table id="tbl"></table>
-  </main>
+    <main class="content">
+      <section id="mapsec">
+        <div class="pagehead">
+          <div>
+            <h1>Global Lane Map</h1>
+            <p class="sub">Air RFQ 2027 lanes with expected volumes. Lanes with zero kg and zero spending are excluded.</p>
+          </div>
+          <div class="kpis" id="figs">Loading…</div>
+        </div>
+
+        <!-- Filtri -->
+        <div class="panel filters">
+          <div class="filterbar">
+            <button class="ghost" id="togglefilters" aria-expanded="true">Hide filters</button>
+            <div class="actions">
+              <button class="ghost" id="reset">Reset</button>
+              <button class="primary" id="download">Download report (CSV)</button>
+            </div>
+          </div>
+          <div class="grid" id="filtergrid">
+            <label class="field"><span>Forwarder</span><select id="gf"></select></label>
+            <div class="odpair">
+              <label class="field"><span>Origin</span><select id="orig"></select></label>
+              <button class="swap" id="swap" title="Swap origin and destination" aria-label="Swap origin and destination">⇄</button>
+              <label class="field"><span>Destination</span><select id="dest"></select></label>
+            </div>
+            <label class="field"><span>Region</span>
+              <select id="region">
+                <option value="">All</option>
+                <option value="APAC">APAC</option>
+                <option value="EMEA">EMEA</option>
+                <option value="North America">North America</option>
+                <option value="LATAM">LATAM</option>
+              </select>
+            </label>
+            <label class="field"><span>Lane group</span>
+              <select id="biz">
+                <option value="">All</option>
+                <option value="LUX">LUX</option>
+                <option value="ESS">ESS</option>
+              </select>
+            </label>
+            <label class="field"><span>Scored lanes</span>
+              <select id="survey">
+                <option value="">All lanes</option>
+                <option value="1">Survey sites only (CN, TH, BR)</option>
+              </select>
+            </label>
+            <label class="field"><span>Routes on map</span>
+              <select id="top">
+                <option value="10">Top 10 by kg</option>
+                <option value="25" selected>Top 25 by kg</option>
+                <option value="50">Top 50 by kg</option>
+                <option value="0">All</option>
+              </select>
+            </label>
+          </div>
+          <p class="msg" id="msg" hidden></p>
+        </div>
+
+        <!-- Mappa + scheda -->
+        <div class="stage">
+          <div class="panel mapbox">
+            <div id="map">
+              <svg id="svg"></svg>
+              <div class="zoombtns">
+                <button id="zin" aria-label="Zoom in">+</button>
+                <button id="zout" aria-label="Zoom out">−</button>
+                <button id="zfit" aria-label="Fit to routes">⌂</button>
+              </div>
+              <div class="legend">
+                <span><i class="sw lux"></i>LUX</span>
+                <span><i class="sw ess"></i>ESS</span>
+                <span class="muted">Line weight = chargeable kg</span>
+              </div>
+              <div class="mapnote" id="mapnote"></div>
+              <div id="tip"></div>
+            </div>
+          </div>
+          <aside class="panel" id="card"></aside>
+        </div>
+      </section>
+
+      <section id="scoresec" class="sec">
+        <h2>Service Scorecard</h2>
+        <p class="note">Average score from 1 (worst) to 5 (best). Sample answers until the real survey results arrive.
+          <b>% volume covered</b> = share of the forwarder's kg shipped from or to the survey sites (CN, TH, BR): the lower it is, the less representative the score. Click a forwarder to filter the map.</p>
+        <div class="panel scroll"><table id="heat"></table></div>
+      </section>
+
+      <section id="lanesec" class="sec">
+        <div class="sechead">
+          <h2>All Lanes</h2>
+          <input id="q" type="search" placeholder="Search city, airport, lane, commodity…">
+        </div>
+        <div class="panel scroll"><table id="tbl"></table></div>
+      </section>
+    </main>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <script src="app.js"></script>
